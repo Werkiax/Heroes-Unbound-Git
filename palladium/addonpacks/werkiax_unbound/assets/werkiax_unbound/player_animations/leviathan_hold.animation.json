@@ -1,0 +1,18 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "leviathan_hold": {
+            "loop": true,
+            "animation_length": 0.0,
+            "bones": {
+                "right_arm": {
+                    "rotation": [
+                        -90,
+                        0,
+                        0
+                    ]
+                }
+            }
+        }
+    }
+}

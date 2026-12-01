@@ -6,7 +6,10 @@
     "properties": {
         "components": {
             "minecraft:rarity": "epic",
-            "minecraft:max_stack_size": 1
+            "minecraft:max_stack_size": 1,
+            "palladium:powers": {
+                "mainhand": "werkiax_unbound:leviathan_axe"
+            }
         },
         "tab": {
             "type": "add_after",

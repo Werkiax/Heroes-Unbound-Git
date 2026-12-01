@@ -1,0 +1,26 @@
+{
+    "initial_state": "idle",
+    "states": {
+        "idle": {
+            "animation": "palladium:empty",
+            "transitions": {
+                "hold": {
+                    "type": "palladium:ability_type_enabled",
+                    "ability_types": "argon:energy_beam"
+                }
+            }
+        },
+        "hold": {
+            "animation": "werkiax_unbound:leviathan_hold",
+            "transitions": {
+                "idle": {
+                    "type": "palladium:not",
+                    "conditions": {
+                        "type": "palladium:ability_type_enabled",
+                        "ability_types": "argon:energy_beam"
+                    }
+                }
+            }
+        }
+    }
+}

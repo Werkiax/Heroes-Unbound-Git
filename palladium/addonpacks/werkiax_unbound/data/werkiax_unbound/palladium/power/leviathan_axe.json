@@ -1,0 +1,231 @@
+{
+    "name": "Leviathan Axe",
+    "icon": "werkiax_unbound:leviathan_axe",
+    "abilities": {
+        "throw": {
+            "type": "argon:throwable_item",
+            "item": "werkiax_unbound:leviathan_axe",
+            "hand": "main_hand",
+            "throw": {
+                "speed": 2.2,
+                "windup": 4,
+                "gravity_mode": "scaled",
+                "gravity": 0.3,
+                "drag": 0.995,
+                "inaccuracy": 0,
+                "inherit_owner_velocity": 0.2,
+                "maximum_time": 600,
+                "maximum_distance": 80,
+                "out_of_range": "return"
+            },
+            "combat": {
+                "damage": 10,
+                "knockback": 0.8,
+                "maximum_targets": 3,
+                "entity_impact": "bounce",
+                "allow_repeat_targets": false,
+                "rehit_cooldown": 10
+            },
+            "ricochet": {
+                "enabled": true,
+                "maximum": 2,
+                "target_range": 10,
+                "speed": 2.6,
+                "turn_rate": 40,
+                "damage_multiplier": 0.8
+            },
+            "block_impact": {
+                "mode": "return"
+            },
+            "pin": {
+                "enabled": false
+            },
+            "return": {
+                "triggers": [
+                    "after_hit",
+                    "after_block_impact"
+                ],
+                "timeout": 60,
+                "distance": 32,
+                "speed": 2.6,
+                "acceleration": 0.35,
+                "turn_rate": 40,
+                "accuracy": 100,
+                "maximum_duration": 1200,
+                "block_collision": "pass_through",
+                "damage_enabled": true,
+                "damage_multiplier": 0.75,
+                "maximum_damage_targets": 0,
+                "catch_radius": 1.5,
+                "recall": true
+            },
+            "perfect_catch": {
+                "enabled": true,
+                "window": 8,
+                "damage_bonus": 1.5,
+                "bonus_duration": 100
+            },
+            "render": {
+                "rotation_mode": "spin",
+                "rotation_speed": 40,
+                "rotation_axis": "x",
+                "face_velocity": true
+            },
+            "pickup": {
+                "on_touch": true,
+                "radius": 1.5
+            },
+            "properties": {
+                "title": "Throw Axe"
+            },
+            "state": {
+                "enabling": {
+                    "type": "palladium:key_bind",
+                    "key_bind": {
+                        "type": "palladium:mouse_click",
+                        "click_type": "right_click"
+                    }
+                }
+            }
+        },
+        "frost_beam": {
+            "type": "argon:energy_beam",
+            "beam_renderer": "werkiax_unbound:frost_beam",
+            "damage": 4.0,
+            "damage_type": "minecraft:freeze",
+            "max_distance": 25.0,
+            "max_bounces": 0,
+            "redirect_off_blocks": false,
+            "entity_effects": [
+                {
+                    "effect": "argon:freezing",
+                    "duration": "5s"
+                }
+            ],
+            "block_mode": {
+                "type": "freeze",
+                "time": "10s",
+                "auto_time": true,
+                "frozen_time": "15s",
+                "slippery": true,
+                "friction": 0.98,
+                "snow_layers": {
+                    "max": 4,
+                    "time_per_layer": "5s",
+                    "interval": "1s"
+                },
+                "conversions": [
+                    {
+                        "blocks": [
+                            "minecraft:water"
+                        ],
+                        "result": "minecraft:ice",
+                        "revert": true
+                    },
+                    {
+                        "blocks": [
+                            "minecraft:lava"
+                        ],
+                        "result": "minecraft:obsidian",
+                        "revert": false
+                    }
+                ]
+            },
+            "properties": {
+                "title": "Frost Beam",
+                "color": "light_blue"
+            },
+            "state": {
+                "enabling": {
+                    "type": "palladium:key_bind",
+                    "behaviour": "held",
+                    "time": "6s",
+                    "cooldown": "2s"
+                }
+            }
+        },
+        "frost_beam_aim": {
+            "type": "palladium:aim",
+            "arm": "main_arm",
+            "properties": {
+                "hidden_in_gui": true,
+                "hidden_in_bar": true
+            },
+            "state": {
+                "enabling": {
+                    "type": "palladium:conditional",
+                    "conditions": {
+                        "type": "palladium:ability_enabled",
+                        "ability": "werkiax_unbound:leviathan_axe#frost_beam"
+                    }
+                }
+            }
+        },
+        "breath_of_thamur": {
+            "type": "argon:vortex",
+            "radius": 12.0,
+            "center_on_user": true,
+            "track_entities": false,
+            "pull": 0.08,
+            "duration": "6s",
+            "damage_per_second": 3.0,
+            "max_damage": 18.0,
+            "damage_type": "minecraft:freeze",
+            "pulse_interval": 10,
+            "funnel_visual": true,
+            "properties": {
+                "title": "Breath of Thamur",
+                "icon": "werkiax_unbound:textures/icons/breath_of_thamur.png",
+                "color": "light_blue",
+                "description": "Unleash a freezing vortex around you that pulls in and damages enemies within 12 blocks.",
+                "animation_timer": 10
+            },
+            "state": {
+                "enabling": {
+                    "type": "palladium:key_bind",
+                    "behaviour": "activation",
+                    "time": "6s",
+                    "cooldown": "2s"
+                }
+            }
+        },
+        "sweeping_edge": {
+            "type": "argon:sweeping_edge",
+            "damage_multiplier": 0.5,
+            "knockback": 0.4,
+            "radius": 1.5,
+            "max_distance": 3.0,
+            "play_effects": true,
+            "properties": {
+                "title": "Sweeping Edge",
+                "hidden_in_bar": true,
+                "description": "Every melee hit also strikes nearby enemies with half damage."
+            }
+        },
+        "shatter_combo": {
+            "type": "palladium:combo_attack",
+            "required_attacks": 3,
+            "bonus_damage": 4.0,
+            "reset_time": 100,
+            "on_final_attack": [
+                {
+                    "type": "palladium:add_effect",
+                    "effect": "argon:freezing",
+                    "duration": 100,
+                    "amplifier": 1
+                },
+                {
+                    "type": "palladium:play_sound",
+                    "sound": "minecraft:block.glass.break",
+                    "volume": 1.0,
+                    "pitch": 1.4
+                }
+            ],
+            "properties": {
+                "title": "Shatter",
+                "hidden_in_bar": true,
+                "description": "Your third consecutive melee hit deals bonus damage and freezes the target."
+            }
+        }
+    }
+}

@@ -1,0 +1,24 @@
+{
+    "body_part": "right_arm",
+    "offset": {
+        "first_person": [
+            0,
+            -10,
+            -2
+        ],
+        "third_person": [
+            0,
+            -18,
+            -3
+        ]
+    },
+    "renderer": {
+        "type": "palladium:laser",
+        "render_settings": {
+            "core": "#ffffff",
+            "glow": "#7fd8ff",
+            "bloom": 2,
+            "size": 1.5
+        }
+    }
+}

@@ -37,6 +37,15 @@
                 "hidden_in_bar": true
             }
         },
+        "walking_corpse": {
+            "type": "argon:no_hurt_reaction",
+            "cancel_sound": true,
+            "cancel_animation": true,
+            "cancel_knockback": true,
+            "properties": {
+                "title": "Walking Corpse"
+            }
+        },
         "undead_carry": {
             "type": "argon:carry",
             "range": 3,

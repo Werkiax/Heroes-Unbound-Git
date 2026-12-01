@@ -1,0 +1,26 @@
+{
+    "initial_state": "idle",
+    "blend_transition": 5,
+    "states": {
+        "idle": {
+            "transitions": {
+                "roar": {
+                    "type": "palladium:ability_enabled",
+                    "ability": "werkiax_unbound:leviathan_axe#breath_of_thamur"
+                }
+            }
+        },
+        "roar": {
+            "animation": "werkiax_unbound:breath_of_thamur",
+            "transitions": {
+                "idle": {
+                    "type": "palladium:not",
+                    "conditions": {
+                        "type": "palladium:ability_enabled",
+                        "ability": "werkiax_unbound:leviathan_axe#breath_of_thamur"
+                    }
+                }
+            }
+        }
+    }
+}
