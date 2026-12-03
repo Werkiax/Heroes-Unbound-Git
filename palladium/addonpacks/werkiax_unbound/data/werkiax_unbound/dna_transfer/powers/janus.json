@@ -1,0 +1,49 @@
+{
+    "power": "werkiax_unbound:janus",
+    "enabled": true,
+    "can_extract": true,
+    "can_grant": true,
+    "can_overwrite": true,
+    "can_be_overwritten": false,
+    "preserve_state": true,
+    "display_name": {
+        "text": "Janus"
+    },
+    "colors": [
+        "#9B32FF",
+        "#7404C9"
+    ],
+    "requires": [],
+    "blocked_if_holding": [],
+    "energy_cost_to_start": 4000,
+    "energy_cost_per_tick": 40,
+    "processing_ticks": 160,
+    "outcomes": [
+        {
+            "conditions": {
+                "type": "palladium:health",
+                "max": 6.0
+            },
+            "chance": 0.25,
+            "powers": [],
+            "use_vial": false,
+            "damage": {
+                "amount": 2,
+                "lethal": false
+            },
+            "message": {
+                "text": "Your body rejects the Janus strain at this health."
+            }
+        },
+        {
+            "chance": 1.0,
+            "actions": {
+                "type": "palladium:play_sound",
+                "sound": "minecraft:block.anvil.land"
+            },
+            "message": {
+                "text": "Janus takes hold."
+            }
+        }
+    ]
+}

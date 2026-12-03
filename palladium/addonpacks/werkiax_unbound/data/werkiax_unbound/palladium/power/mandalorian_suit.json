@@ -10,6 +10,78 @@
                 "icon": "minecraft:netherite_chestplate",
                 "list_index": 0
             }
+        },
+        "jetpack_flight": {
+            "type": "palladium:flight",
+            "flight_type": "werkiax_unbound:mandalorian_jetpack",
+            "speed_multiplier": {
+                "type": "palladium:conditional",
+                "conditions": {
+                    "type": "palladium:number_comparison",
+                    "value": {
+                        "type": "argon:item_custom_value",
+                        "slot": "chest",
+                        "key": "werkiax_unbound:jetpack_boost_level",
+                        "fallback": 0
+                    },
+                    "operator": ">=",
+                    "compare_to": 3
+                },
+                "on_true": 1.6,
+                "on_false": {
+                    "type": "palladium:conditional",
+                    "conditions": {
+                        "type": "palladium:number_comparison",
+                        "value": {
+                            "type": "argon:item_custom_value",
+                            "slot": "chest",
+                            "key": "werkiax_unbound:jetpack_boost_level",
+                            "fallback": 0
+                        },
+                        "operator": ">=",
+                        "compare_to": 2
+                    },
+                    "on_true": 1.4,
+                    "on_false": {
+                        "type": "palladium:conditional",
+                        "conditions": {
+                            "type": "palladium:number_comparison",
+                            "value": {
+                                "type": "argon:item_custom_value",
+                                "slot": "chest",
+                                "key": "werkiax_unbound:jetpack_boost_level",
+                                "fallback": 0
+                            },
+                            "operator": ">=",
+                            "compare_to": 1
+                        },
+                        "on_true": 1.2,
+                        "on_false": 1.0
+                    }
+                }
+            },
+            "properties": {
+                "title": "Jetpack",
+                "description": "Press the ability key to toggle flight. Requires the Jetpack module.",
+                "icon": "werkiax_unbound:textures/icon/mandalorian/jetpack_flight.png",
+                "color": "orange",
+                "list_index": 1
+            },
+            "state": {
+                "unlocking": [
+                    {
+                        "type": "argon:has_suit_modification",
+                        "modification": "werkiax_unbound:mandalorian_jetpack"
+                    }
+                ],
+                "enabling": {
+                    "type": "palladium:key_bind",
+                    "key_bind": {
+                        "type": "palladium:ability_key"
+                    },
+                    "behaviour": "toggle"
+                }
+            }
         }
     }
 }

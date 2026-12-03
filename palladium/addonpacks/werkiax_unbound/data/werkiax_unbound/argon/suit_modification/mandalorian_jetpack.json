@@ -1,0 +1,36 @@
+{
+    "category": "active",
+    "icon": {
+        "texture": "werkiax_unbound:textures/gui/suit_modification/mandalorian_jetpack.png"
+    },
+    "suits": [
+        "werkiax_unbound:mandalorian_armor"
+    ],
+    "requirements": [
+        {
+            "ingredient": "minecraft:iron_ingot",
+            "count": 16
+        },
+        {
+            "ingredient": "minecraft:firework_rocket",
+            "count": 8
+        },
+        {
+            "ingredient": "minecraft:redstone_block",
+            "count": 2
+        }
+    ],
+    "consume_requirements": true,
+    "max_level": 1,
+    "removal": {
+        "mode": "refund",
+        "refund": [
+            {
+                "id": "minecraft:iron_ingot",
+                "count": 8
+            }
+        ]
+    },
+    "highlight": "body",
+    "sort_order": 0
+}

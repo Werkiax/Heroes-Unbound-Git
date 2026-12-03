@@ -1,0 +1,7 @@
+{
+    "type": "argon:controlled_flight",
+    "profile": "propelled",
+    "speed": 0.9,
+    "sprint_speed": 1.8,
+    "enable_superhero_landing": true
+}

@@ -1,0 +1,49 @@
+{
+    "power": "werkiax_unbound:witcher",
+    "enabled": true,
+    "can_extract": true,
+    "can_grant": true,
+    "can_overwrite": true,
+    "can_be_overwritten": false,
+    "preserve_state": true,
+    "display_name": {
+        "text": "Witcher"
+    },
+    "colors": [
+        "#E8C547",
+        "#8A8F98"
+    ],
+    "requires": [],
+    "blocked_if_holding": [],
+    "energy_cost_to_start": 4000,
+    "energy_cost_per_tick": 40,
+    "processing_ticks": 150,
+    "outcomes": [
+        {
+            "conditions": {
+                "type": "palladium:health",
+                "max": 10.0
+            },
+            "chance": 0.5,
+            "powers": [],
+            "use_vial": false,
+            "damage": {
+                "amount": 1,
+                "lethal": false
+            },
+            "message": {
+                "text": "The trial mutations burn through you. Your body is too weak for them."
+            }
+        },
+        {
+            "chance": 1.0,
+            "actions": {
+                "type": "palladium:play_sound",
+                "sound": "minecraft:entity.evoker.prepare_attack"
+            },
+            "message": {
+                "text": "The Witcher's trials take hold."
+            }
+        }
+    ]
+}

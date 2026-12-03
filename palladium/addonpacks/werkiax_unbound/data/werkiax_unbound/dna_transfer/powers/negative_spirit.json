@@ -1,0 +1,49 @@
+{
+    "power": "werkiax_unbound:negative_spirit",
+    "enabled": true,
+    "can_extract": true,
+    "can_grant": true,
+    "can_overwrite": true,
+    "can_be_overwritten": false,
+    "preserve_state": true,
+    "display_name": {
+        "text": "Negative Spirit"
+    },
+    "colors": [
+        "#F2F2F2",
+        "#3A3A4A"
+    ],
+    "requires": [],
+    "blocked_if_holding": [],
+    "energy_cost_to_start": 3500,
+    "energy_cost_per_tick": 35,
+    "processing_ticks": 140,
+    "outcomes": [
+        {
+            "conditions": {
+                "type": "palladium:health",
+                "max": 10.0
+            },
+            "chance": 0.5,
+            "powers": [],
+            "use_vial": false,
+            "damage": {
+                "amount": 1,
+                "lethal": false
+            },
+            "message": {
+                "text": "The negative energy tears at you. Your body is too weak to hold it."
+            }
+        },
+        {
+            "chance": 1.0,
+            "actions": {
+                "type": "palladium:play_sound",
+                "sound": "minecraft:entity.phantom.ambient"
+            },
+            "message": {
+                "text": "The negative spirit settles into you."
+            }
+        }
+    ]
+}

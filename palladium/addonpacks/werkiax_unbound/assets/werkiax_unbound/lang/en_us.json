@@ -8,5 +8,9 @@
     "item.werkiax_unbound.hyperion_suit_leggings": "Hyperion Leggings",
     "item.werkiax_unbound.hyperion_suit_boots": "Hyperion Boots",
     "palladium.suit_set.werkiax_unbound.hyperion_suit": "Hyperion Suit",
-    "item.werkiax_unbound.leviathan_axe": "Leviathan Axe"
+    "item.werkiax_unbound.leviathan_axe": "Leviathan Axe",
+    "suit_modification.werkiax_unbound.mandalorian_jetpack": "Jetpack",
+    "suit_modification.werkiax_unbound.mandalorian_jetpack.description": "Flight thrusters. Lets the Mandalorian armor fly (double-tap jump).",
+    "suit_modification.werkiax_unbound.mandalorian_jetpack_boosters": "Jetpack Boosters",
+    "suit_modification.werkiax_unbound.mandalorian_jetpack_boosters.description": "Each level makes the jetpack faster. Needs the Jetpack module first."
 }

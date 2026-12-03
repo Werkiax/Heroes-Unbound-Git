@@ -1,0 +1,37 @@
+{
+    "category": "passive",
+    "icon": {
+        "texture": "werkiax_unbound:textures/gui/suit_modification/mandalorian_jetpack_boosters.png"
+    },
+    "suits": [
+        "werkiax_unbound:mandalorian_armor"
+    ],
+    "prerequisites": [
+        "werkiax_unbound:mandalorian_jetpack"
+    ],
+    "requirements": [
+        {
+            "ingredient": "minecraft:netherite_scrap",
+            "count": 2
+        }
+    ],
+    "consume_requirements": true,
+    "max_level": 3,
+    "removal": "removable",
+    "highlight": "body",
+    "sort_order": 1,
+    "effects": [
+        {
+            "type": "argon:custom_value",
+            "key": "werkiax_unbound:jetpack_boost_level",
+            "values": [
+                {
+                    "item": "minecraft:netherite_scrap",
+                    "value": 1
+                }
+            ],
+            "fallback": 1,
+            "tooltip": "Jetpack Boost Level: %s"
+        }
+    ]
+}
