@@ -1,0 +1,1624 @@
+<html>
+<head>
+<title>
+Trails</title>
+<style>
+table{font-family:arial, sans-serif;border-collapse:collapse;}
+td,th{border:1px solid #666666;text-align:left;padding:8px;min-width:45px;}
+th{background-color:#CCCCCC;}
+p{margin:0;}
+tr:nth-child(even){background-color:#D8D8D8;}
+tr:nth-child(odd){background-color:#EEEEEE;}
+td.true{background-color:#72FF85AA;}
+td.false{background-color:#FF6666AA;}
+td.other{background-color:#42A3FFAA;}
+td.error{color:#FF0000;}
+th,td.true,td.false,td.other{text-align:center;}pre{outline:1px solid #ccc;padding:5px;margin:5px;} .string{color:green;} .number{color:cornflowerblue;} .boolean{color:darkorange;} .null{color:orangered;} .key{color:purple;}hr { height: 5px; background-color: black }.type-badge{display:inline-block;margin-left:10px;padding:2px 8px;border-radius:10px;font-size:0.6em;font-weight:normal;vertical-align:middle;background-color:#42A3FF;color:white;}</style>
+<link rel="shortcut icon" type="image/x-icon" href="https://i.imgur.com/3sx4xJf.png">
+
+<style>
+.json-block { background-color: lightgray; display: inline-block; border: 5px solid darkgray; padding: 10px }</style>
+</head>
+<body>
+<h1>
+Trails</h1>
+<hr>
+
+<p>
+<h2>
+Overview</h2>
+<h3>
+Palladium</h3>
+<ul>
+<li>
+<a href="#palladium:after_image">
+After Image Trail</a>
+</li>
+<li>
+<a href="#palladium:gradient">
+Gradient Trail</a>
+</li>
+<li>
+<a href="#palladium:lightning">
+Lightning Trail</a>
+</li>
+<li>
+<a href="#palladium:lightning_aura">
+Lightning Aura Trail</a>
+</li>
+</ul>
+<h3>
+Argon</h3>
+<ul>
+<li>
+<a href="#argon:motion_blur">
+Motion Blur Trail</a>
+</li>
+</ul>
+</p>
+<hr>
+
+<div>
+<h2 id="palladium:after_image">
+After Image Trail</h2>
+<p>
+Renders copies of the entity behind it.</p>
+<h3>
+Settings:</h3>
+<table>
+<thead>
+<tr>
+<th>
+Setting</th>
+<th>
+Type</th>
+<th>
+Description</th>
+<th>
+Required</th>
+<th>
+Fallback Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+color</td>
+<td>
+Color / Value</td>
+<td>
+Defines the color/tint of the after image. Values are evaluated once for every new after image.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+#ffffff</td>
+</tr>
+<tr>
+<td>
+blur_layers</td>
+<td>
+Integer</td>
+<td>
+Amount of times each after image is rendered on top of itself, each layer slightly scaled up, to create a blurry outline</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+1</td>
+</tr>
+<tr>
+<td>
+flat_color</td>
+<td>
+Boolean</td>
+<td>
+If enabled, the after image is rendered as a flat, fullbright silhouette in the given color instead of a tinted copy of the entity's textures</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+false</td>
+</tr>
+<tr>
+<td>
+edges</td>
+<td>
+Boolean</td>
+<td>
+If enabled, only high-contrast edges of the entity's textures are rendered as fullbright lines in the given color, the rest is mostly transparent</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+false</td>
+</tr>
+<tr>
+<td>
+blur_scale</td>
+<td>
+Float</td>
+<td>
+How much each additional blur layer is scaled up</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+0.05</td>
+</tr>
+<tr>
+<td>
+opacity</td>
+<td>
+Float</td>
+<td>
+Starting opacity of the after image</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+0.5</td>
+</tr>
+</tbody>
+</table>
+<h3>
+Examples:</h3>
+<pre class="json-snippet">
+{"type":"palladium:after_image","color":"#ff0000","opacity":0.2}</pre>
+<pre class="json-snippet">
+{"type":"palladium:after_image","opacity":0.3,"flat_color":true,"edges":true,"blur_layers":3}</pre>
+</div>
+<hr>
+
+<div>
+<h2 id="palladium:gradient">
+Gradient Trail</h2>
+<p>
+Renders a colored gradient behind the players.</p>
+<h3>
+Settings:</h3>
+<table>
+<thead>
+<tr>
+<th>
+Setting</th>
+<th>
+Type</th>
+<th>
+Description</th>
+<th>
+Required</th>
+<th>
+Fallback Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+orientation</td>
+<td>
+&quot;horizontal&quot; | &quot;vertical&quot;</td>
+<td>
+Defines the orientation in relation to the entity in which the gradient will render</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+VERTICAL</td>
+</tr>
+<tr>
+<td>
+color</td>
+<td>
+Color / Value</td>
+<td>
+Defines the color of the gradient. Values are evaluated once for every new part of the trail, so a changing color fades along the trail.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+#ffffff</td>
+</tr>
+<tr>
+<td>
+offset</td>
+<td>
+Float</td>
+<td>
+Defines where the gradient will start in relation to entity hitbox. 0.5 is equal to the center.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+0.5</td>
+</tr>
+<tr>
+<td>
+opacity</td>
+<td>
+Float</td>
+<td>
+Starting opacity of the gradient</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+0.5</td>
+</tr>
+</tbody>
+</table>
+<h3>
+Examples:</h3>
+<pre class="json-snippet">
+{"type":"palladium:gradient","color":"#ff0000","opacity":0.7,"orientation":"horizontal","offset":0.2}</pre>
+</div>
+<hr>
+
+<div>
+<h2 id="palladium:lightning">
+Lightning Trail</h2>
+<p>
+Renders lightning behind the entity.</p>
+<h3>
+Settings:</h3>
+<table>
+<thead>
+<tr>
+<th>
+Setting</th>
+<th>
+Type</th>
+<th>
+Description</th>
+<th>
+Required</th>
+<th>
+Fallback Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+area</td>
+<td>
+Vector 3D</td>
+<td>
+Box (in blocks) the lightning spreads within. Scales with the size of the entity. Defaults to the entity hitbox.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+[0.6, 1.8, 0.6]</td>
+</tr>
+<tr>
+<td>
+amount</td>
+<td>
+Integer</td>
+<td>
+Defines how many lightnings will follow the player</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+10</td>
+</tr>
+<tr>
+<td>
+render_settings</td>
+<td>
+Laser Renderer Settings</td>
+<td>
+The render settings for the lightning.</td>
+<td style="background-color: lightgreen">
+true</td>
+<td>
+/</td>
+</tr>
+</tbody>
+</table>
+<h3>
+render_settings (Laser Renderer Settings)</h3>
+<table>
+<thead>
+<tr>
+<th>
+Setting</th>
+<th>
+Type</th>
+<th>
+Description</th>
+<th>
+Required</th>
+<th>
+Fallback Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+glow</td>
+<td>
+Color / Value | Laser Part</td>
+<td>
+The glow surrounding the core.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+#ffffff</td>
+</tr>
+<tr>
+<td>
+core</td>
+<td>
+Color / Value | Laser Part</td>
+<td>
+The solid center of the effect.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+#ffffff</td>
+</tr>
+<tr>
+<td>
+bloom</td>
+<td>
+Integer (0 ~ 10)</td>
+<td>
+The number of additional glow layers.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+1</td>
+</tr>
+<tr>
+<td>
+size</td>
+<td>
+Float (&gt;= 0.0) | Vector 2D</td>
+<td>
+The cross section in pixels. Use one number for a square or a pair for width and height.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+1</td>
+</tr>
+<tr>
+<td>
+rotation</td>
+<td>
+Float (0.0 ~ 360.0)</td>
+<td>
+The starting rotation around the effect's axis, in degrees.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+0</td>
+</tr>
+<tr>
+<td>
+rotation_speed</td>
+<td>
+Float (&gt;= 0.0)</td>
+<td>
+The rotation speed in degrees per tick.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+0</td>
+</tr>
+</tbody>
+</table>
+<h3>
+render_settings.glow (Laser Part)</h3>
+<table>
+<thead>
+<tr>
+<th>
+Setting</th>
+<th>
+Type</th>
+<th>
+Description</th>
+<th>
+Required</th>
+<th>
+Fallback Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+color</td>
+<td>
+Color / Value</td>
+<td>
+The color of this part.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+#ffffff</td>
+</tr>
+<tr>
+<td>
+opacity</td>
+<td>
+Float (0.0 ~ 1.0)</td>
+<td>
+The opacity of this part.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+1</td>
+</tr>
+<tr>
+<td>
+rainbow</td>
+<td>
+Float | Boolean</td>
+<td>
+Cycles through dye colors. A higher positive value cycles faster. True enables the fastest cycle and false disables it.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+false</td>
+</tr>
+<tr>
+<td>
+pulse</td>
+<td>
+Pulse</td>
+<td>
+Periodically changes the size of this part.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+/</td>
+</tr>
+<tr>
+<td>
+blending_mode</td>
+<td>
+&quot;additive&quot; | &quot;translucent&quot;</td>
+<td>
+How this part blends with the background.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+additive</td>
+</tr>
+</tbody>
+</table>
+<h3>
+render_settings.glow.pulse (Pulse)</h3>
+<table>
+<thead>
+<tr>
+<th>
+Setting</th>
+<th>
+Type</th>
+<th>
+Description</th>
+<th>
+Required</th>
+<th>
+Fallback Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+scale</td>
+<td>
+Float (&gt;= 0.0)</td>
+<td>
+How far the size varies from its base value.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+1</td>
+</tr>
+<tr>
+<td>
+frequency</td>
+<td>
+Float (0.0 ~ 10.0)</td>
+<td>
+The pulse speed in radians per tick.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+1</td>
+</tr>
+</tbody>
+</table>
+<h3>
+Examples:</h3>
+<pre class="json-snippet">
+{"type":"palladium:lightning","amount":7,"render_settings":{"glow":"#0000ff","size":2.0}}</pre>
+</div>
+<hr>
+
+<div>
+<h2 id="palladium:lightning_aura">
+Lightning Aura Trail</h2>
+<p>
+Renders independently growing lightning arcs with branches around an entity (inspired by DCEU Flash).</p>
+<h3>
+Settings:</h3>
+<table>
+<thead>
+<tr>
+<th>
+Setting</th>
+<th>
+Type</th>
+<th>
+Description</th>
+<th>
+Required</th>
+<th>
+Fallback Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+amount</td>
+<td>
+Integer</td>
+<td>
+Arcs created per timer event</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+1</td>
+</tr>
+<tr>
+<td>
+render_settings</td>
+<td>
+Laser Renderer Settings</td>
+<td>
+The render settings for the arcs.</td>
+<td style="background-color: lightgreen">
+true</td>
+<td>
+/</td>
+</tr>
+<tr>
+<td>
+arc_settings</td>
+<td>
+Arc Settings</td>
+<td>
+Arc range, branch timing, jitter, and block-target search settings. Ranges, distances and jitter scale with the size of the entity.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+/</td>
+</tr>
+<tr>
+<td>
+growth</td>
+<td>
+Integer</td>
+<td>
+Ticks required for an arc to fully grow</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+3</td>
+</tr>
+<tr>
+<td>
+branches</td>
+<td>
+Integer</td>
+<td>
+Branches created for each arc</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+2</td>
+</tr>
+<tr>
+<td>
+segments</td>
+<td>
+Integer</td>
+<td>
+Segments in each arc</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+5</td>
+</tr>
+</tbody>
+</table>
+<h3>
+render_settings (Laser Renderer Settings)</h3>
+<table>
+<thead>
+<tr>
+<th>
+Setting</th>
+<th>
+Type</th>
+<th>
+Description</th>
+<th>
+Required</th>
+<th>
+Fallback Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+glow</td>
+<td>
+Color / Value | Laser Part</td>
+<td>
+The glow surrounding the core.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+#ffffff</td>
+</tr>
+<tr>
+<td>
+core</td>
+<td>
+Color / Value | Laser Part</td>
+<td>
+The solid center of the effect.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+#ffffff</td>
+</tr>
+<tr>
+<td>
+bloom</td>
+<td>
+Integer (0 ~ 10)</td>
+<td>
+The number of additional glow layers.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+2</td>
+</tr>
+<tr>
+<td>
+size</td>
+<td>
+Float (&gt;= 0.0) | Vector 2D</td>
+<td>
+The cross section in pixels. Use one number for a square or a pair for width and height.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+1</td>
+</tr>
+<tr>
+<td>
+rotation</td>
+<td>
+Float (0.0 ~ 360.0)</td>
+<td>
+The starting rotation around the effect's axis, in degrees.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+0</td>
+</tr>
+<tr>
+<td>
+rotation_speed</td>
+<td>
+Float (&gt;= 0.0)</td>
+<td>
+The rotation speed in degrees per tick.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+0</td>
+</tr>
+</tbody>
+</table>
+<h3>
+render_settings.glow (Laser Part)</h3>
+<table>
+<thead>
+<tr>
+<th>
+Setting</th>
+<th>
+Type</th>
+<th>
+Description</th>
+<th>
+Required</th>
+<th>
+Fallback Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+color</td>
+<td>
+Color / Value</td>
+<td>
+The color of this part.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+#ffffff</td>
+</tr>
+<tr>
+<td>
+opacity</td>
+<td>
+Float (0.0 ~ 1.0)</td>
+<td>
+The opacity of this part.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+1</td>
+</tr>
+<tr>
+<td>
+rainbow</td>
+<td>
+Float | Boolean</td>
+<td>
+Cycles through dye colors. A higher positive value cycles faster. True enables the fastest cycle and false disables it.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+false</td>
+</tr>
+<tr>
+<td>
+pulse</td>
+<td>
+Pulse</td>
+<td>
+Periodically changes the size of this part.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+/</td>
+</tr>
+<tr>
+<td>
+blending_mode</td>
+<td>
+&quot;additive&quot; | &quot;translucent&quot;</td>
+<td>
+How this part blends with the background.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+additive</td>
+</tr>
+</tbody>
+</table>
+<h3>
+render_settings.glow.pulse (Pulse)</h3>
+<table>
+<thead>
+<tr>
+<th>
+Setting</th>
+<th>
+Type</th>
+<th>
+Description</th>
+<th>
+Required</th>
+<th>
+Fallback Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+scale</td>
+<td>
+Float (&gt;= 0.0)</td>
+<td>
+How far the size varies from its base value.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+1</td>
+</tr>
+<tr>
+<td>
+frequency</td>
+<td>
+Float (0.0 ~ 10.0)</td>
+<td>
+The pulse speed in radians per tick.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+1</td>
+</tr>
+</tbody>
+</table>
+<h3>
+arc_settings (Arc Settings)</h3>
+<table>
+<thead>
+<tr>
+<th>
+Setting</th>
+<th>
+Type</th>
+<th>
+Description</th>
+<th>
+Required</th>
+<th>
+Fallback Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+idle_range</td>
+<td>
+Float (&gt;= 0.0)</td>
+<td>
+Target search distance while idle.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+4.5</td>
+</tr>
+<tr>
+<td>
+running_range</td>
+<td>
+Float (&gt;= 0.0)</td>
+<td>
+Target search distance while moving without sprinting.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+8.0</td>
+</tr>
+<tr>
+<td>
+sprinting_range</td>
+<td>
+Float (&gt;= 0.0)</td>
+<td>
+Target search distance while sprinting.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+11.0</td>
+</tr>
+<tr>
+<td>
+side_range_multiplier</td>
+<td>
+Float (&gt;= 0.0)</td>
+<td>
+Range multiplier for targets to either side.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+0.7</td>
+</tr>
+<tr>
+<td>
+rear_range_multiplier</td>
+<td>
+Float (&gt;= 0.0)</td>
+<td>
+Range multiplier for targets behind the entity.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+1.2</td>
+</tr>
+<tr>
+<td>
+branch_start_min</td>
+<td>
+Number (0.0 ~ 1.0)</td>
+<td>
+Earliest point along the main arc where a branch can start.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+0.22</td>
+</tr>
+<tr>
+<td>
+branch_start_max</td>
+<td>
+Number (0.0 ~ 1.0)</td>
+<td>
+Latest point along the main arc where a branch can start.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+0.6</td>
+</tr>
+<tr>
+<td>
+branch_delay_min</td>
+<td>
+Number (0.0 ~ 1.0)</td>
+<td>
+Minimum delay before a branch grows, as a fraction of the arc's growth time.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+0.08</td>
+</tr>
+<tr>
+<td>
+branch_delay_max</td>
+<td>
+Number (0.0 ~ 1.0)</td>
+<td>
+Maximum delay before a branch grows, as a fraction of the arc's growth time.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+0.3</td>
+</tr>
+<tr>
+<td>
+jitter_amount</td>
+<td>
+Float (&gt;= 0.0)</td>
+<td>
+How far the arc moves away from its base path.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+0.055</td>
+</tr>
+<tr>
+<td>
+jitter_speed</td>
+<td>
+Float (&gt;= 0.0)</td>
+<td>
+How quickly the arc's jitter changes.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+0.27</td>
+</tr>
+<tr>
+<td>
+search_directions</td>
+<td>
+Integer (1 ~ 256)</td>
+<td>
+Number of directions sampled when looking for target blocks.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+64</td>
+</tr>
+<tr>
+<td>
+minimum_target_distance</td>
+<td>
+Float (&gt;= 0.0)</td>
+<td>
+Minimum distance to a target block.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+0.75</td>
+</tr>
+</tbody>
+</table>
+<h3>
+Examples:</h3>
+<pre class="json-snippet">
+{"type":"palladium:lightning_aura","branches":1,"render_settings":{"glow":{"color":"#ff7a1a","opacity":0.75}}}</pre>
+<pre class="json-snippet">
+{"type":"palladium:lightning_aura","amount":2,"branches":3,"segments":8,"growth":4,"render_settings":{"glow":{"color":"#00aaff","opacity":0.8,"rainbow":0.5,"pulse":{"scale":0.25,"frequency":2.0}},"core":{"pulse":{"scale":0.1}},"bloom":3,"size":2.0,"rotation_speed":4.0},"arc_settings":{"search_directions":48}}</pre>
+</div>
+<hr>
+
+<div>
+<h2 id="argon:motion_blur">
+Motion Blur Trail</h2>
+<p>
+A short, translucent, tapering ribbon built from the entity's recent positions that reads as a motion blur, with optional thin secondary streaks and surface dust. It follows the entity's actual speed: nothing is drawn below minimum_trail_speed, and length, opacity and width grow smoothly towards maximum_trail_speed. Use with tick_delay 1 and a lifetime of at least max_age.</p>
+<h3>
+Settings:</h3>
+<table>
+<thead>
+<tr>
+<th>
+Setting</th>
+<th>
+Type</th>
+<th>
+Description</th>
+<th>
+Required</th>
+<th>
+Fallback Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+lod</td>
+<td>
+Motion Blur Distance</td>
+<td>
+Distance quality: beyond far_distance only a simplified ribbon is drawn, beyond cull_distance nothing.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+/</td>
+</tr>
+<tr>
+<td>
+streaks</td>
+<td>
+Motion Blur Streaks</td>
+<td>
+Thin secondary streaks beside the ribbon.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+/</td>
+</tr>
+<tr>
+<td>
+trail_taper_curve</td>
+<td>
+Float</td>
+<td>
+Exponent of the taper. 1 is linear, higher keeps the ribbon wide for longer before narrowing.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+1.4</td>
+</tr>
+<tr>
+<td>
+trail_height</td>
+<td>
+Float</td>
+<td>
+Height in blocks of the vertical sheet crossing the ribbon. 0 draws only the flat sheet.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+1.4</td>
+</tr>
+<tr>
+<td>
+color</td>
+<td>
+Color</td>
+<td>
+Main colour of the blur.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+#648aa3</td>
+</tr>
+<tr>
+<td>
+texture</td>
+<td>
+Texture Reference</td>
+<td>
+Texture drawn along the ribbon. The first axis runs from the entity to the tail, the second across the ribbon, with the soft centre in the middle.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+argon:textures/trail/motion_blur.png</td>
+</tr>
+<tr>
+<td>
+edge_color</td>
+<td>
+Color</td>
+<td>
+Colour of the faint outer boundary.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+#3b6687</td>
+</tr>
+<tr>
+<td>
+highlight_color</td>
+<td>
+Color</td>
+<td>
+Colour the centre moves towards at high speed.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+#d6e4ea</td>
+</tr>
+<tr>
+<td>
+speed</td>
+<td>
+Motion Blur Speed</td>
+<td>
+How the effect reacts to the actual movement speed in blocks per second.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+/</td>
+</tr>
+<tr>
+<td>
+trail_start_width</td>
+<td>
+Float</td>
+<td>
+Ribbon width in blocks next to the entity.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+0.6</td>
+</tr>
+<tr>
+<td>
+trail_end_width</td>
+<td>
+Float</td>
+<td>
+Ribbon width in blocks at the oldest end.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+0.08</td>
+</tr>
+<tr>
+<td>
+max_age</td>
+<td>
+Float</td>
+<td>
+Ticks a ribbon segment stays visible at full intensity.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+6.0</td>
+</tr>
+<tr>
+<td>
+smoothing</td>
+<td>
+Float</td>
+<td>
+How strongly the ribbon curves between recorded positions. 0 gives straight lines with sharp corners.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+0.4</td>
+</tr>
+<tr>
+<td>
+opacity</td>
+<td>
+Float</td>
+<td>
+Opacity at full intensity, before the speed opacity multiplier.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+0.55</td>
+</tr>
+<tr>
+<td>
+glow</td>
+<td>
+Boolean</td>
+<td>
+If true, the ribbon is drawn additively and unaffected by world light.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+false</td>
+</tr>
+<tr>
+<td>
+dust</td>
+<td>
+Motion Blur Dust</td>
+<td>
+Block particles kicked up from the ground while running.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+/</td>
+</tr>
+</tbody>
+</table>
+<h3>
+lod (Motion Blur Distance)</h3>
+<table>
+<thead>
+<tr>
+<th>
+Setting</th>
+<th>
+Type</th>
+<th>
+Description</th>
+<th>
+Required</th>
+<th>
+Fallback Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+far_distance</td>
+<td>
+Float</td>
+<td>
+Beyond this distance in blocks only a simplified ribbon is drawn.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+40.0</td>
+</tr>
+<tr>
+<td>
+cull_distance</td>
+<td>
+Float</td>
+<td>
+Beyond this distance in blocks nothing is drawn.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+96.0</td>
+</tr>
+</tbody>
+</table>
+<h3>
+streaks (Motion Blur Streaks)</h3>
+<table>
+<thead>
+<tr>
+<th>
+Setting</th>
+<th>
+Type</th>
+<th>
+Description</th>
+<th>
+Required</th>
+<th>
+Fallback Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+enabled</td>
+<td>
+Boolean</td>
+<td>
+Whether the streaks are drawn.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+true</td>
+</tr>
+<tr>
+<td>
+count</td>
+<td>
+Integer (0 ~ 12)</td>
+<td>
+How many streaks are drawn.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+3</td>
+</tr>
+<tr>
+<td>
+width</td>
+<td>
+Float</td>
+<td>
+The width of a streak in blocks.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+0.08</td>
+</tr>
+<tr>
+<td>
+lifetime</td>
+<td>
+Float</td>
+<td>
+How many ticks a streak lasts.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+4.0</td>
+</tr>
+<tr>
+<td>
+opacity</td>
+<td>
+Float (0.0 ~ 1.0)</td>
+<td>
+The opacity of the streaks.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+0.2</td>
+</tr>
+<tr>
+<td>
+color</td>
+<td>
+Color</td>
+<td>
+The color of the streaks.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+#a8b8c3</td>
+</tr>
+</tbody>
+</table>
+<h3>
+speed (Motion Blur Speed)</h3>
+<table>
+<thead>
+<tr>
+<th>
+Setting</th>
+<th>
+Type</th>
+<th>
+Description</th>
+<th>
+Required</th>
+<th>
+Fallback Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+minimum_trail_speed</td>
+<td>
+Float</td>
+<td>
+The speed in blocks per second below which nothing is drawn.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+6.0</td>
+</tr>
+<tr>
+<td>
+maximum_trail_speed</td>
+<td>
+Float</td>
+<td>
+The speed in blocks per second at which the effect is at full intensity.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+22.0</td>
+</tr>
+<tr>
+<td>
+intensity_curve</td>
+<td>
+Float</td>
+<td>
+The exponent that shapes how intensity grows between the two speeds.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+1.0</td>
+</tr>
+<tr>
+<td>
+length_multiplier</td>
+<td>
+Float</td>
+<td>
+Multiplies the ribbon length at full intensity.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+1.0</td>
+</tr>
+<tr>
+<td>
+opacity_multiplier</td>
+<td>
+Float</td>
+<td>
+Multiplies the opacity at full intensity.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+1.0</td>
+</tr>
+<tr>
+<td>
+width_multiplier</td>
+<td>
+Float</td>
+<td>
+Multiplies the ribbon width at full intensity.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+1.5</td>
+</tr>
+<tr>
+<td>
+acceleration_response</td>
+<td>
+Float (0.0 ~ 1.0)</td>
+<td>
+The share of the intensity gap closed each tick while speeding up.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+0.25</td>
+</tr>
+<tr>
+<td>
+deceleration_fade</td>
+<td>
+Float</td>
+<td>
+How many ticks the effect takes to fade out after slowing down.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+4.0</td>
+</tr>
+</tbody>
+</table>
+<h3>
+dust (Motion Blur Dust)</h3>
+<table>
+<thead>
+<tr>
+<th>
+Setting</th>
+<th>
+Type</th>
+<th>
+Description</th>
+<th>
+Required</th>
+<th>
+Fallback Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+enabled</td>
+<td>
+Boolean</td>
+<td>
+Whether dust is kicked up from the ground while running.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+true</td>
+</tr>
+<tr>
+<td>
+max_per_tick</td>
+<td>
+Integer (0 ~ 16)</td>
+<td>
+The most dust particles spawned per tick.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+3</td>
+</tr>
+<tr>
+<td>
+lifetime</td>
+<td>
+Integer (1 ~ 200)</td>
+<td>
+How many ticks a dust particle lives.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+10</td>
+</tr>
+<tr>
+<td>
+range</td>
+<td>
+Float</td>
+<td>
+How far from the camera dust is still spawned, in blocks.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+32.0</td>
+</tr>
+<tr>
+<td>
+turn_burst</td>
+<td>
+Boolean</td>
+<td>
+Whether sharp turns release an extra burst of dust.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+true</td>
+</tr>
+<tr>
+<td>
+splash</td>
+<td>
+Boolean</td>
+<td>
+Whether dust splashes up when running through water.</td>
+<td style="background-color: lightcoral">
+false</td>
+<td>
+true</td>
+</tr>
+</tbody>
+</table>
+<h3>
+Examples:</h3>
+<pre class="json-snippet">
+{"type":"argon:motion_blur"}</pre>
+</div>
+<script>
+function syntaxHighlight(json) {
+        json = json.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return json.replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, function (match) {
+            var cls = 'number';
+            if (/^"/.test(match)) {
+                if (/:$/.test(match)) {
+                    cls = 'key';
+                } else {
+                    cls = 'string';
+                }
+            } else if (/true|false/.test(match)) {
+                cls = 'boolean';
+            } else if (/null/.test(match)) {
+                cls = 'null';
+            }
+            return '<span class="' + cls + '">' + match + '</span>';
+        });
+    }
+
+    const elements = document.getElementsByClassName("json-snippet");
+    const amount = elements.length;
+    for (let i = 0; i < amount; i++) {
+        const element = elements[0];
+        const div = document.createElement("pre");
+        div.innerHTML = syntaxHighlight(JSON.stringify(JSON.parse(element.innerText), undefined, 4));
+        element.parentNode.replaceChild(div, element);
+    }</script>
+</body>
+</html>
